@@ -375,7 +375,7 @@ function initLeadForm() {
         pagina: window.location.href,
         idioma: english ? 'en' : 'pt-PT',
       };
-      fetch('https://formsubmit.co/ajax/gabriel.jgdesentupimento@gmail.com', {
+      fetch('https://formsubmit.co/ajax/geral@jgdesentupimento.pt', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
