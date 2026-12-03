@@ -3,14 +3,14 @@
    O gtag.js carrega uma vez (async) e configura o GA4 e o Google Ads.
    Cookies de análise e de publicidade só ficam ativos depois do consentimento.
    ADS_LABEL_CALL e ADS_LABEL_WHATSAPP são os rótulos das ações de conversão
-   do Google Ads. Enquanto estiverem vazios, o clique segue para o Ads no
-   próprio evento (send_to), sem conversão no carregamento da página.
+   do Google Ads. Com rótulo, o clique vai ao GA4 e a conversão vai uma vez
+   ao Ads. Sem rótulo, o clique segue para os dois no próprio evento.
    ========================================================================== */
 const TRACKING_CONFIG = {
   GA4_ID: 'G-LWL9T9SXPH',
   ADS_ID: 'AW-18597294603',
-  ADS_LABEL_CALL: '',
-  ADS_LABEL_WHATSAPP: '',
+  ADS_LABEL_CALL: 'QthQCOb20MQdEIvk8KNF',
+  ADS_LABEL_WHATSAPP: 'SWIBCIX70MQdEIvk8KNF',
 };
 
 /* Link da avaliação no Google. Vazio = o convite fica escondido. */
@@ -141,6 +141,8 @@ const CONSENT_KEY = 'jg-consent-v1';
     const shared = {
       link_url: link.href,
       page_location: window.location.href,
+      page_language: english ? 'en' : 'pt-PT',
+      page_path: window.location.pathname,
       link_location: placeOf(link),
       transport_type: 'beacon',
     };
@@ -167,7 +169,9 @@ const CONSENT_KEY = 'jg-consent-v1';
   function sendClick(eventName, label, params) {
     const adsId = (TRACKING_CONFIG.ADS_ID || '').trim();
     const conversionLabel = (label || '').trim();
-    if (adsId && !conversionLabel) {
+    if (adsId && conversionLabel && TRACKING_CONFIG.GA4_ID) {
+      params.send_to = TRACKING_CONFIG.GA4_ID;
+    } else if (adsId && !conversionLabel) {
       params.send_to = [TRACKING_CONFIG.GA4_ID, adsId].filter(Boolean);
     }
     window.gtag('event', eventName, params);
