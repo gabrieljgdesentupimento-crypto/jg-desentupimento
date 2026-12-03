@@ -141,6 +141,8 @@ const CONSENT_KEY = 'jg-consent-v1';
     const shared = {
       link_url: link.href,
       page_location: window.location.href,
+      page_language: english ? 'en' : 'pt-PT',
+      page_path: window.location.pathname,
       link_location: placeOf(link),
       transport_type: 'beacon',
     };
