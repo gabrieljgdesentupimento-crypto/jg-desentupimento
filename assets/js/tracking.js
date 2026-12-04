@@ -211,12 +211,18 @@ const CONSENT_KEY = 'jg-consent-v1';
   const downText = english
     ? 'We could not send this just now. Call 924 845 099 or message us on WhatsApp.'
     : 'Não foi possível enviar agora. Ligue 924 845 099 ou escreva no WhatsApp.';
+  const hintText = english
+    ? 'For a quicker reply, call 924 845 099 or send a WhatsApp message.'
+    : 'Para um contacto mais rápido, ligue 924 845 099 ou envie WhatsApp.';
   complaintForms.forEach((form) => {
     const keyField = form.querySelector('input[name="access_key"]');
     if (keyField) keyField.value = WEB3FORMS_ACCESS_KEY;
     if (WEB3FORMS_ACCESS_KEY === 'WEB3FORMS_ACCESS_KEY_PLACEHOLDER') {
-      const note = form.querySelector('.js-complaint-note');
-      if (note) note.textContent = downText;
+      const hint = form.querySelector('.js-complaint-hint');
+      if (hint) {
+        hint.hidden = false;
+        hint.textContent = hintText;
+      }
     }
   });
 
