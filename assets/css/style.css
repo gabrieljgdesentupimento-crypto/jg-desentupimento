@@ -519,6 +519,8 @@ section { padding-block: var(--space-10); }
   width: 1px;
   height: 1px;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -1510,6 +1512,15 @@ p a.card-link svg { width: 16px; height: 16px; }
 
 .form-note { font-size: 14px; color: var(--color-gray-text); }
 
+.form-hint {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-gray-dark);
+  text-align: left;
+}
+
 .page-hero {
   background: var(--color-navy);
   padding: 48px 0 40px;
@@ -1808,6 +1819,76 @@ p a.card-link svg { width: 16px; height: 16px; }
 .btn-outline-dark:hover { background: rgba(8, 35, 74, 0.06); }
 
 .review-end { padding-block: 8px 36px; }
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.review-placeholder {
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  background: var(--color-white);
+}
+
+.review-placeholder-name {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.review-stars {
+  color: #8a6508;
+  letter-spacing: 2px;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.review-source {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-gray-text);
+}
+
+.lead-form .complaint-check {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+}
+
+.lead-form .complaint-check input {
+  width: 1.125rem;
+  height: 1.125rem;
+  min-width: 1.125rem;
+  flex: 0 0 auto;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--color-navy);
+}
+
+.lead-form .complaint-check span {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.livro-box {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  background: var(--color-white);
+}
+
+@media (max-width: 800px) {
+  .review-grid { grid-template-columns: 1fr; }
+}
 
 .site-footer .review-invite .btn-outline:focus-visible { outline-color: #fff; }
 
