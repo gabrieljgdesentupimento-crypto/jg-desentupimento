@@ -16,6 +16,11 @@ const TRACKING_CONFIG = {
 /* Link da avaliação no Google. Vazio = o convite fica escondido. */
 const REVIEW_URL = 'https://g.page/r/Cej2g5ejpmgiEBM/review';
 
+/* Chave pública do Web3Forms (é pública por desenho).
+   Substituir WEB3FORMS_ACCESS_KEY_PLACEHOLDER pela access key da conta.
+   Enquanto for o placeholder, o formulário não envia e pede chamada ou WhatsApp. */
+const WEB3FORMS_ACCESS_KEY = 'WEB3FORMS_ACCESS_KEY_PLACEHOLDER';
+
 const CONSENT_KEY = 'jg-consent-v1';
 
 (function initTracking() {
@@ -201,6 +206,78 @@ const CONSENT_KEY = 'jg-consent-v1';
   }
 
   applyReviewLinks();
+
+  const complaintForms = document.querySelectorAll('.js-complaint-form');
+  const downText = english
+    ? 'We could not send this just now. Call 924 845 099 or message us on WhatsApp.'
+    : 'Não foi possível enviar agora. Ligue 924 845 099 ou escreva no WhatsApp.';
+  complaintForms.forEach((form) => {
+    const keyField = form.querySelector('input[name="access_key"]');
+    if (keyField) keyField.value = WEB3FORMS_ACCESS_KEY;
+    if (WEB3FORMS_ACCESS_KEY === 'WEB3FORMS_ACCESS_KEY_PLACEHOLDER') {
+      const note = form.querySelector('.js-complaint-note');
+      if (note) note.textContent = downText;
+    }
+  });
+
+  document.addEventListener('submit', async (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.classList.contains('js-complaint-form')) return;
+    event.preventDefault();
+    const note = form.querySelector('.js-complaint-note');
+    const button = form.querySelector('button[type="submit"]');
+    const okText = english
+      ? 'We received your message and will reply using the contact you gave.'
+      : 'Recebemos a sua mensagem. Vamos responder pelo contacto que indicou.';
+    const errText = english
+      ? 'We could not send this. Try again, or call 924 845 099.'
+      : 'Não foi possível enviar. Tente outra vez ou ligue 924 845 099.';
+    if (form.querySelector('input[name="botcheck"]')?.checked) return;
+    if (WEB3FORMS_ACCESS_KEY === 'WEB3FORMS_ACCESS_KEY_PLACEHOLDER') {
+      if (note) note.textContent = downText;
+      return;
+    }
+    if (note) note.textContent = '';
+    if (button) button.disabled = true;
+    const data = new FormData(form);
+    const contacto = String(data.get('contacto') || '');
+    const payload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: 'Sugestão/reclamação — site JG',
+      from_name: 'Site JG Desentupimento',
+      name: data.get('nome'),
+      message: String(data.get('mensagem') || ''),
+      contacto,
+      botcheck: false,
+    };
+    if (contacto.includes('@')) payload.email = contacto;
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.success) {
+        if (note) note.textContent = okText;
+        form.reset();
+        const keyField = form.querySelector('input[name="access_key"]');
+        if (keyField) keyField.value = WEB3FORMS_ACCESS_KEY;
+        window.gtag('event', 'form_submit_reclamacao', {
+          send_to: TRACKING_CONFIG.GA4_ID,
+          transport_type: 'beacon',
+          page_language: english ? 'en' : 'pt-PT',
+          page_path: window.location.pathname,
+        });
+      } else if (note) {
+        note.textContent = errText;
+      }
+    } catch (error) {
+      if (note) note.textContent = errText;
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
 
   document.addEventListener('submit', (event) => {
     const form = event.target;

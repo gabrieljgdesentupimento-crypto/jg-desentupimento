@@ -1809,6 +1809,59 @@ p a.card-link svg { width: 16px; height: 16px; }
 
 .review-end { padding-block: 8px 36px; }
 
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.review-placeholder {
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  background: var(--color-white);
+}
+
+.review-placeholder-name {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.review-stars {
+  color: #8a6508;
+  letter-spacing: 2px;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.review-source {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-gray-text);
+}
+
+.complaint-check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.complaint-check input {
+  width: auto;
+  margin-top: 3px;
+}
+
+.livro-box {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  background: var(--color-white);
+}
+
+@media (max-width: 800px) {
+  .review-grid { grid-template-columns: 1fr; }
+}
+
 .site-footer .review-invite .btn-outline:focus-visible { outline-color: #fff; }
 
 .page-review { padding: 40px 0 80px; }
