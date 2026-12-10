@@ -1326,12 +1326,32 @@ body.has-consent-banner .wa-float {
 
 .consent-banner p { margin: 0; max-width: 760px; font-size: 14.5px; line-height: 1.45; }
 .consent-banner a { color: #fff; font-weight: 700; text-decoration: underline; }
+.consent-short { display: none; }
 .consent-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .consent-banner .btn { padding: 12px 18px; }
 .consent-banner .btn-outline { border-color: #fff; color: #fff; }
 
 @media (max-width: 768px) {
-  .consent-banner { bottom: var(--mobile-bar-height); }
+  .consent-banner {
+    bottom: var(--mobile-bar-height);
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  }
+  .consent-long { display: none; }
+  .consent-short {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+  .consent-actions { flex: 0 0 auto; flex-wrap: nowrap; gap: 6px; }
+  .consent-banner .btn { padding: 7px 10px; min-height: 36px; font-size: 13px; }
+  body.has-consent-banner .wa-float {
+    bottom: calc(var(--mobile-bar-height) + 52px + env(safe-area-inset-bottom));
+  }
 }
 
 .mobile-cta-bar a {
@@ -1590,6 +1610,49 @@ p a.card-link svg { width: 16px; height: 16px; }
 
 .hero-carousel .hero-heading { margin-bottom: 6px; }
 .hero-carousel .hero-sub { margin-bottom: 0; }
+.ad-trust {
+  margin: 14px 0 16px;
+  color: #fff;
+}
+
+.ad-trust-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.ad-trust-stars {
+  color: #f5c518;
+  letter-spacing: 1px;
+}
+
+.ad-trust-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.ad-trust-links a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.ad-trust-line {
+  margin: 0;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.page-hero .ad-trust { margin-top: 16px; }
+
 .trust-row {
   display: flex;
   flex-wrap: wrap;
@@ -1731,7 +1794,7 @@ p a.card-link svg { width: 16px; height: 16px; }
 }
 
 @media (max-width: 768px) {
-  body.has-consent-banner .hero-foreground { bottom: 168px; }
+  body.has-consent-banner .hero-foreground { bottom: 120px; }
 }
 
 @media (max-width: 768px) and (max-height: 740px) {
@@ -1740,7 +1803,7 @@ p a.card-link svg { width: 16px; height: 16px; }
   .hero-carousel .trust-row { margin: 8px 0 10px; }
   .hero-carousel .trust-row li { font-size: 12px; }
   .hero-carousel .hero-actions .btn { min-height: 48px; }
-  body.has-consent-banner .hero-foreground { bottom: 162px; }
+  body.has-consent-banner .hero-foreground { bottom: 112px; }
 }
 
 @media (max-width: 640px) {

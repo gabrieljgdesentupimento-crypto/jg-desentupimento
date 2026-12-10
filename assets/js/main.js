@@ -360,6 +360,7 @@ function initLeadForm() {
           : 'Vou anexar uma foto nesta conversa.');
       }
       const url = `https://wa.me/351924845099?text=${encodeURIComponent(lines.join('\n'))}`;
+      if (typeof window.jgTrackWhatsapp === 'function') window.jgTrackWhatsapp('formulario');
       window.open(url, '_blank', 'noopener');
       const honey = String(data.get('_honey') || '');
       const payload = {
