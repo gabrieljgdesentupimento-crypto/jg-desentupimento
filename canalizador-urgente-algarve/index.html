@@ -75,6 +75,13 @@
 }
 </script>
 <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/img/hero/carrinha-1920.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/hero/carrinha-768.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
@@ -99,44 +106,205 @@
     <a href="https://wa.me/351924845099" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener">WhatsApp</a>
   </div></div>
 <main>
-  <section class="page-hero">
-    <div class="container">
-      <p class="breadcrumb"><a href="/">Início</a> · Canalizador urgente no Algarve</p>
-      <h1>Canalizador Urgente no Algarve</h1>
-      <div class="hero-actions">
-        <a class="btn btn-green" href="tel:+351924845099"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2.2z"/></svg><span>Ligar 924 845 099</span></a>
-        <a class="btn btn-whatsapp" href="https://wa.me/351924845099?text=Ol%C3%A1%2C%20preciso%20de%20um%20canalizador%20urgente%20no%20Algarve." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A9 9 0 0 0 3.5 17.5L2 22l4.6-1.5A9 9 0 1 0 17.6 6.3z"/></svg><span>WhatsApp</span></a>
+  <section class="hero hero-carousel" tabindex="0" aria-roledescription="carrossel" aria-label="Trabalhos da JG Desentupimento">
+    <div class="hero-viewport">
+      <div class="hero-slide is-active" role="group" aria-roledescription="diapositivo" aria-label="1 de 4" data-announce="Diapositivo 1 de 4: carrinha equipada da JG Desentupimento">
+        <picture>
+          <source media="(max-width: 768px)" srcset="/assets/img/hero/carrinha-768.webp" type="image/webp">
+          <source srcset="/assets/img/hero/carrinha-1920.webp" type="image/webp">
+          <img src="/assets/img/hero/carrinha-1920.jpg" alt="Técnico da JG Desentupimento junto à carrinha equipada" width="1920" height="840" fetchpriority="high" decoding="async">
+        </picture>
       </div>
-      <p class="lead">Um canalizador urgente no Algarve é quem atende quando a água parou de escoar, quando uma sanita não pode ser usada ou quando uma fuga já está a molhar o chão. A JG DESENTUPIMENTO, LDA está em Portimão e vai aos 16 concelhos, com atendimento 24h / 7 dias por semana.</p>
+      <div class="hero-slide hero-slide--face" role="group" aria-roledescription="diapositivo" aria-label="2 de 4" aria-hidden="true" data-announce="Diapositivo 2 de 4: desentupimento de sanita">
+        <img alt="Técnico a desentupir uma sanita com máquina profissional" width="1920" height="1080" decoding="async" data-src-desktop="/assets/img/hero/sanita-1920.webp" data-src-mobile="/assets/img/hero/sanita-768.webp">
+      </div>
+      <div class="hero-slide hero-slide--face" role="group" aria-roledescription="diapositivo" aria-label="3 de 4" aria-hidden="true" data-announce="Diapositivo 3 de 4: deteção de fugas de água">
+        <img alt="Técnico a detetar uma fuga de água sem partir o pavimento" width="1920" height="1080" decoding="async" data-src-desktop="/assets/img/hero/fuga-1920.webp" data-src-mobile="/assets/img/hero/fuga-768.webp">
+      </div>
+      <div class="hero-slide hero-slide--face" role="group" aria-roledescription="diapositivo" aria-label="4 de 4" aria-hidden="true" data-announce="Diapositivo 4 de 4: inspeção por câmara de vídeo">
+        <img alt="Técnico a inspecionar uma tubagem com câmara de vídeo" width="1920" height="1080" decoding="async" data-src-desktop="/assets/img/hero/camera-1920.webp" data-src-mobile="/assets/img/hero/camera-768.webp">
+      </div>
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-foreground container">
+      <div class="hero-copy">
+        <h1 class="hero-heading hero-heading-static">Canalizador urgente no Algarve</h1>
+        <p class="hero-sub hero-sub-static">Empresa especializada em desentupimento.<br>Preço combinado antes de começar.</p>
+        <ul class="trust-row"><li>Atendimento 24h / 7 dias por semana</li><li>Todo o Algarve</li><li>Equipamentos profissionais</li></ul>
+        <div class="hero-actions">
+          <a class="btn btn-green" href="tel:+351924845099"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2.2z"/></svg><span>Ligar 924 845 099</span></a>
+          <a class="btn btn-whatsapp" href="https://wa.me/351924845099?text=Ol%C3%A1%2C%20preciso%20de%20um%20canalizador%20urgente%20no%20Algarve." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A9 9 0 0 0 3.5 17.5L2 22l4.6-1.5A9 9 0 1 0 17.6 6.3z"/></svg><span>WhatsApp</span></a>
+        </div>
+        <div class="ad-trust" data-ad-trust>
+          <p class="ad-trust-score"><span class="ad-trust-stars" aria-hidden="true">★★★★★</span> <span class="ad-trust-brand">Google</span> <span class="ad-trust-figures" data-review-figures></span></p>
+          <p class="ad-trust-links"><a href="https://g.page/r/Cej2g5ejpmgiEBM/review" target="_blank" rel="noopener noreferrer">Ver avaliações</a> <a href="/avaliacoes-e-reclamacoes/">Avaliações e reclamações</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-controls">
+      <div class="hero-dots" role="group" aria-label="Escolher diapositivo">
+        <button type="button" class="hero-dot" aria-label="Carrinha equipada" aria-current="true"></button><button type="button" class="hero-dot" aria-label="Desentupimento de sanita" aria-current="false"></button><button type="button" class="hero-dot" aria-label="Deteção de fugas" aria-current="false"></button><button type="button" class="hero-dot" aria-label="Inspeção por câmara" aria-current="false"></button>
+      </div>
+    </div>
+    <p class="hero-status visually-hidden" aria-live="polite"></p>
+  </section>
+  <section id="servicos" class="bg-white">
+    <div class="container">
+      <div class="section-header tight">
+        <h2 class="section-title">Qual é o problema?</h2>
+      </div>
+      <div class="problem-grid">
+        <article class="problem-card">
+          <img src="/assets/img/cards/sanita.webp" alt="Técnico a desentupir uma sanita" width="960" height="717" loading="lazy" decoding="async">
+          <div class="problem-card-body">
+            <h3>Sanita entupida</h3>
+            <p>A água não desce ou volta pela sanita.</p>
+            <a class="btn btn-whatsapp" href="https://wa.me/351924845099?text=Ol%C3%A1%2C%20preciso%20de%20desentupir%20uma%20sanita%20com%20urg%C3%AAncia." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A9 9 0 0 0 3.5 17.5L2 22l4.6-1.5A9 9 0 1 0 17.6 6.3z"/></svg><span>Pedir pelo WhatsApp</span></a>
+          </div>
+        </article>
+        <article class="problem-card">
+          <img src="/assets/img/cards/cozinha.webp" alt="Desentupimento da bancada da cozinha" width="960" height="717" loading="lazy" decoding="async">
+          <div class="problem-card-body">
+            <h3>Cozinha</h3>
+            <p>A bancada enche e a água não escoa.</p>
+            <a class="btn btn-whatsapp" href="https://wa.me/351924845099?text=Ol%C3%A1%2C%20preciso%20de%20desentupir%20a%20bancada%20da%20cozinha." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A9 9 0 0 0 3.5 17.5L2 22l4.6-1.5A9 9 0 1 0 17.6 6.3z"/></svg><span>Pedir pelo WhatsApp</span></a>
+          </div>
+        </article>
+        <article class="problem-card">
+          <img src="/assets/img/cards/caixa.webp" alt="Desentupimento de caixa de esgoto" width="960" height="717" loading="lazy" decoding="async">
+          <div class="problem-card-body">
+            <h3>Caixa de esgoto</h3>
+            <p>A caixa transborda ou cheira mal.</p>
+            <a class="btn btn-whatsapp" href="https://wa.me/351924845099?text=Ol%C3%A1%2C%20preciso%20de%20desentupimento%20em%20caixa%20de%20esgoto%20%2F%20alta%20press%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A9 9 0 0 0 3.5 17.5L2 22l4.6-1.5A9 9 0 1 0 17.6 6.3z"/></svg><span>Pedir pelo WhatsApp</span></a>
+          </div>
+        </article>
+        <article class="problem-card">
+          <img src="/assets/img/cards/fuga.webp" alt="Deteção de uma fuga de água" width="720" height="720" loading="lazy" decoding="async">
+          <div class="problem-card-body">
+            <h3>Fuga de água</h3>
+            <p>Mancha, humidade ou o contador a rodar.</p>
+            <a class="btn btn-whatsapp" href="https://wa.me/351924845099?text=Ol%C3%A1%2C%20preciso%20de%20localizar%20uma%20fuga%20de%20%C3%A1gua." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A9 9 0 0 0 3.5 17.5L2 22l4.6-1.5A9 9 0 1 0 17.6 6.3z"/></svg><span>Pedir pelo WhatsApp</span></a>
+          </div>
+        </article>
+        <article class="problem-card">
+          <img src="/assets/img/cards/camera.webp" alt="Inspeção de tubagem com câmara de vídeo" width="960" height="717" loading="lazy" decoding="async">
+          <div class="problem-card-body">
+            <h3>Inspeção por câmara de vídeo</h3>
+            <p>Ver o que está dentro da tubagem em Full HD.</p>
+            <a class="btn btn-whatsapp" href="https://wa.me/351924845099?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Inspe%C3%A7%C3%A3o%20por%20C%C3%A2mara." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A9 9 0 0 0 3.5 17.5L2 22l4.6-1.5A9 9 0 1 0 17.6 6.3z"/></svg><span>Pedir pelo WhatsApp</span></a>
+          </div>
+        </article>
+        <article class="problem-card">
+          <img src="/assets/img/cards/duxe.webp" alt="Reparação de torneira" width="960" height="717" loading="lazy" decoding="async">
+          <div class="problem-card-body">
+            <h3>Torneira ou canalização</h3>
+            <p>Pinga, não fecha ou a ligação falhou.</p>
+            <a class="btn btn-whatsapp" href="https://wa.me/351924845099?text=Ol%C3%A1%2C%20preciso%20de%20um%20servi%C3%A7o%20de%20canaliza%C3%A7%C3%A3o%20%2F%20repara%C3%A7%C3%A3o%20de%20torneira." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A9 9 0 0 0 3.5 17.5L2 22l4.6-1.5A9 9 0 1 0 17.6 6.3z"/></svg><span>Pedir pelo WhatsApp</span></a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
-  <section class="bg-white"><div class="container prose">
-    <p>Urgente, aqui, quer dizer que o problema não espera pelo dia útil seguinte. A casa de banho única está fora de serviço. A bancada da cozinha transbordou. A caixa de esgoto cheira e a água volta pelo ralo. Ou uma torneira partiu e não fecha. Ligue ou escreva no WhatsApp e diga qual destes casos é o seu.</p>
-<p>Na chamada perguntamos a localidade, o que falhou e se a água está a subir agora. Com isso dizemos o que levamos: máquina de desentupimento, alta pressão, câmara de inspeção ou ferramenta de reparação. A hora de chegada confirma-se nessa conversa. Não a escrevemos como um número fixo, porque Faro não é o mesmo caminho que a baixa de Portimão.</p>
-<p>O preço é justo, ajustado ao trabalho à sua frente e combinado antes de começar. Explicamos o que vamos fazer. Se no local o caso for outro, por exemplo uma coluna de prédio em vez de um sifão, paramos e voltamos a combinar. Equipamentos profissionais seguem na carrinha.</p>
-    <figure class="work-card">
-      <img src="/assets/img/hero/carrinha-1920.webp" alt="Técnico da JG Desentupimento junto à carrinha equipada" width="1920" height="840" loading="lazy" decoding="async">
-    </figure>
-    <div id="meio"><div class="hero-actions">
-        <a class="btn btn-green" href="tel:+351924845099"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2.2z"/></svg><span>Ligar 924 845 099</span></a>
-        <a class="btn btn-whatsapp" href="https://wa.me/351924845099?text=Ol%C3%A1%2C%20preciso%20de%20um%20canalizador%20urgente%20no%20Algarve." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A9 9 0 0 0 3.5 17.5L2 22l4.6-1.5A9 9 0 1 0 17.6 6.3z"/></svg><span>WhatsApp</span></a>
-      </div></div>
-    <p>Para esgoto e sanita usamos mola ou hidrojato, conforme o tubo. Para ver por dentro, a câmara. Para uma bicha da bancada, um autoclismo ou uma torneira, a reparação é outra. Para uma fuga que não se vê, há deteção com equipamento próprio, outra vez com o preço dito antes de abrir seja o que for.</p>
-<p>Todo o Algarve está coberto: Portimão, Lagos, Lagoa, Albufeira, Loulé, Faro e os outros concelhos. A sede não muda. O que muda é a estrada, e por isso a hora sai da chamada, não de um texto. Atendimento 24h / 7 dias por semana, incluindo o dia em que o problema aparece fora do horário de escritório.</p>
-<p>Se estiver a tratar de uma casa que não é a sua, diga quem deve receber a informação. No fim podemos enviar fotos ou um vídeo curto pelo WhatsApp. Ajuda quem gere o alojamento ou o prédio e não pôde abrir a porta. Não substitui a conversa: confirma o que ficou resolvido.</p>
-<p>Não adie um esgoto que já devolve água para o chão. Cada hora a mais espalha humidade pelo móvel da bancada ou pelo teto do vizinho. Também não precisa de desmontar a sanita antes de nós chegarmos. Deixe a divisão como está, feche a água se houver fuga visível e tenha a morada à mão.</p>
-<p>O canalizador urgente no Algarve, para este trabalho, atende no 924 845 099. É chamada e WhatsApp. Diga o concelho e o problema numa frase. Nós dizemos a saída, o equipamento e o preço antes de começar.</p>
-    <p><a href="/canalizador-no-algarve/">Canalizador no Algarve</a> <a href="/servicos/desentupimentos/">Desentupimentos</a> <a href="/servicos/reparacoes/">Reparações</a> <a href="/servicos/detecao-de-fugas/">Deteção de fugas</a></p>
-  </div></section>
-  <section class="cta-final" id="fim">
+  <section class="bg-gray">
+    <div class="container">
+      <div class="section-header tight">
+        <h2 class="section-title">Como funciona</h2>
+      </div>
+      <ol class="steps-3">
+        <li><strong>Contacte-nos</strong><span>Ligue <a href="tel:+351924845099">924 845 099</a> ou escreva no WhatsApp. Diga o problema e a localidade.</span></li>
+        <li><strong>Explicamos e combinamos</strong><span>O preço é justo, ajustado ao trabalho e combinado antes de começar.</span></li>
+        <li><strong>Resolvemos</strong><span>O técnico vai com o equipamento. No fim, podemos enviar fotos ou um vídeo.</span></li>
+      </ol>
+    </div>
+  </section>
+  <section id="zonas" class="bg-white">
+    <div class="container">
+      <div class="section-header tight">
+        <h2 class="section-title">Onde vamos</h2>
+      </div>
+      <div class="zone-grid" aria-label="Concelhos do Algarve">
+        <a class="zone-chip" href="/desentupimentos-portimao/">Portimão</a>
+        <a class="zone-chip" href="/desentupimentos-lagos/">Lagos</a>
+        <a class="zone-chip" href="/desentupimentos-lagoa/">Lagoa</a>
+        <a class="zone-chip" href="/desentupimentos-albufeira/">Albufeira</a>
+        <a class="zone-chip" href="/desentupimentos-loule/">Loulé</a>
+        <a class="zone-chip" href="/desentupimentos-faro/">Faro</a>
+        <span class="zone-chip">Silves</span>
+        <span class="zone-chip">Olhão</span>
+        <span class="zone-chip">Tavira</span>
+        <span class="zone-chip">Vila do Bispo</span>
+        <span class="zone-chip">Aljezur</span>
+        <span class="zone-chip">Monchique</span>
+        <span class="zone-chip">São Brás de Alportel</span>
+        <span class="zone-chip">Alcoutim</span>
+        <span class="zone-chip">Castro Marim</span>
+        <span class="zone-chip">Vila Real de Santo António</span>
+      </div>
+      <div class="prose" style="margin-top:22px">
+        <p>Um canalizador urgente no Algarve atende quando a água parou de escoar, quando uma sanita não pode ser usada ou quando uma fuga já está a molhar o chão. A JG DESENTUPIMENTO, LDA vai aos 16 concelhos, com atendimento 24h / 7 dias por semana.</p>
+        <p>Na chamada diz a localidade e o que falhou. Com isso levamos máquina de desentupimento, alta pressão, câmara de inspeção ou ferramenta de reparação. A hora de chegada confirma-se nessa conversa. O preço é justo, ajustado ao trabalho e combinado antes de começar.</p>
+        <p>O contacto para chamada e WhatsApp é o <a href="tel:+351924845099">924 845 099</a>. Um segundo telefone, <a href="tel:+351925279486">925 279 486</a>, fica só como contacto adicional.</p>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="bg-gray">
+    <div class="container">
+      <div class="section-header tight">
+        <h2 class="section-title">Perguntas frequentes</h2>
+      </div>
+      <div class="faq-list js-faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-question">Atendem de noite e ao fim de semana?<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Sim. O atendimento é 24 horas, todos os dias.</div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">Vão a todo o Algarve?<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Sim. O serviço cobre os 16 concelhos. A hora de chegada confirma-se na chamada ou no WhatsApp.</div></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-question">Como se combina o preço?<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="faq-answer"><div class="faq-answer-inner">O preço é justo, ajustado ao trabalho e combinado antes de começar.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contacto" class="bg-white">
+    <div class="container">
+      <div class="section-header tight">
+        <h2 class="section-title">Escreva o problema</h2>
+      </div>
+      <form class="lead-form js-lead-form" action="https://wa.me/351924845099" method="get">
+        <label>Nome
+          <input name="nome" type="text" autocomplete="name" required maxlength="80">
+        </label>
+        <label>Telemóvel
+          <input name="telemovel" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30">
+        </label>
+        <label>Localidade
+          <input name="localidade" type="text" autocomplete="address-level2" required maxlength="80">
+        </label>
+        <label>Qual é o problema?
+          <textarea name="problema" required maxlength="500"></textarea>
+        </label>
+        <label>Foto (opcional)
+          <input name="foto" type="file" accept="image/*">
+        </label>
+        <label class="hp-field">Não preencha<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+        <button class="btn btn-navy" type="submit">Continuar no WhatsApp</button>
+        <p class="form-note js-lead-note">A mensagem abre no WhatsApp do <a href="tel:+351924845099">924 845 099</a>. Se escolher uma foto, anexe-a nessa conversa.</p>
+        <p class="form-note">Os seus dados são usados apenas para responder ao seu pedido.</p>
+      </form>
+    </div>
+  </section>
+  <section class="cta-final">
     <div class="container">
       <div>
         <h2>Precisa de um canalizador agora?</h2>
-        <p>Atendimento 24h / 7 dias por semana. Ligue 924 845 099 ou escreva no WhatsApp.</p>
+        <p>Atendimento 24h / 7 dias por semana. Ligue <a href="tel:+351924845099">924 845 099</a> ou escreva no WhatsApp.</p>
       </div>
-      <div class="hero-actions">
-        <a class="btn btn-green" href="tel:+351924845099"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2.2z"/></svg><span>Ligar 924 845 099</span></a>
-        <a class="btn btn-whatsapp" href="https://wa.me/351924845099?text=Ol%C3%A1%2C%20preciso%20de%20um%20canalizador%20urgente%20no%20Algarve." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A9 9 0 0 0 3.5 17.5L2 22l4.6-1.5A9 9 0 1 0 17.6 6.3z"/></svg><span>WhatsApp</span></a>
+      <div class="cta-final-actions">
+        <a href="https://wa.me/351924845099?text=Ol%C3%A1%2C%20preciso%20de%20um%20canalizador%20urgente%20no%20Algarve." class="btn btn-whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A9 9 0 0 0 3.5 17.5L2 22l4.6-1.5A9 9 0 1 0 17.6 6.3z"/></svg> WhatsApp</a>
+        <a href="tel:+351924845099" class="btn btn-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2.2z"/></svg> Ligar 924 845 099</a>
       </div>
     </div>
   </section>
@@ -160,7 +328,7 @@
         <li class="footer-contact-item"><a href="mailto:geral@jgdesentupimento.pt">geral@jgdesentupimento.pt</a></li>
       </ul></div>
     </div>
-    <div class="social-row"><span class="social-links" role="group" aria-label="Redes sociais"><a href="https://www.instagram.com/jgdesentupimento/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da JG Desentupimento"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/profile.php?id=61597046841689" target="_blank" rel="noopener noreferrer" aria-label="Facebook da JG Desentupimento"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14.5 8.5H17V5.5h-2.5C12 5.5 10.5 7.1 10.5 9.6V11H8.5v3h2V21h3v-7h2.6l.5-3H13.5V9.7c0-.7.4-1.2 1-1.2z"/></svg></a></span><p class="review-invite" data-review hidden><a class="btn btn-outline" data-review-link>Avalie-nos no Google</a></p></div>
+    <div class="social-row"><span class="social-pair"><span class="social-caption">Veja os nossos trabalhos reais nas redes sociais</span><span class="social-links" role="group" aria-label="Redes sociais"><a href="https://www.instagram.com/jgdesentupimento/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da JG Desentupimento"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/></svg></a><a href="https://www.facebook.com/profile.php?id=61597046841689" target="_blank" rel="noopener noreferrer" aria-label="Facebook da JG Desentupimento"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M14.5 8.5H17V5.5h-2.5C12 5.5 10.5 7.1 10.5 9.6V11H8.5v3h2V21h3v-7h2.6l.5-3H13.5V9.7c0-.7.4-1.2 1-1.2z"/></svg></a></span></span><p class="review-invite" data-review hidden><a class="btn btn-outline" data-review-link>Avalie-nos no Google</a></p></div>
     <div class="footer-bottom"><span>© 2026 JG DESENTUPIMENTO, LDA. NIF 519743962. Portimão.</span><a href="/avaliacoes-e-reclamacoes/">Avaliações e reclamações</a>
       <a href="/politica-de-privacidade/">Política de Privacidade</a></div>
   </div></footer>

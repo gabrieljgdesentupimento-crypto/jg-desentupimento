@@ -16,6 +16,13 @@ const TRACKING_CONFIG = {
 /* Link da avaliação no Google. Vazio = o convite fica escondido. */
 const REVIEW_URL = 'https://g.page/r/Cej2g5ejpmgiEBM/review';
 
+/* Nota e número de avaliações no Google. Alterar só aqui.
+   O texto das páginas de anúncio lê estes dois valores. */
+const GOOGLE_REVIEWS = {
+  rating: 5,
+  count: 11,
+};
+
 /* Chave pública do Web3Forms (é pública por desenho).
    Substituir WEB3FORMS_ACCESS_KEY_PLACEHOLDER pela access key da conta.
    Enquanto for o placeholder, o formulário não envia e pede chamada ou WhatsApp. */
@@ -104,12 +111,14 @@ const CONSENT_KEY = 'jg-consent-v1';
     banner.setAttribute('aria-live', 'polite');
     banner.setAttribute('aria-label', english ? 'Cookies' : 'Cookies');
     banner.innerHTML = english
-      ? `<p>We use optional analytics and advertising cookies only if you accept. The form is used only to reply to your request. <a href="${privacyHref}">Privacy and cookies</a></p>
+      ? `<p class="consent-long">We use optional analytics and advertising cookies only if you accept. The form is used only to reply to your request. <a href="${privacyHref}">Privacy and cookies</a></p>
+         <p class="consent-short">Cookies only with your consent. <a href="${privacyHref}">Privacy</a></p>
          <div class="consent-actions">
            <button type="button" class="btn btn-green" data-consent="granted">Accept</button>
            <button type="button" class="btn btn-outline" data-consent="denied">Decline</button>
          </div>`
-      : `<p>Usamos cookies de análise e de publicidade apenas se aceitar. Os dados do formulário servem só para responder ao seu pedido. <a href="${privacyHref}">Política de Privacidade</a></p>
+      : `<p class="consent-long">Usamos cookies de análise e de publicidade apenas se aceitar. Os dados do formulário servem só para responder ao seu pedido. <a href="${privacyHref}">Política de Privacidade</a></p>
+         <p class="consent-short">Cookies só com o seu consentimento. <a href="${privacyHref}">Política</a></p>
          <div class="consent-actions">
            <button type="button" class="btn btn-green" data-consent="granted">Aceitar</button>
            <button type="button" class="btn btn-outline" data-consent="denied">Recusar</button>
@@ -167,9 +176,42 @@ const CONSENT_KEY = 'jg-consent-v1';
       return;
     }
     if (isWhatsapp(href)) {
+      if (link.closest('.js-lead-form')) return;
       sendClick('click_whatsapp', TRACKING_CONFIG.ADS_LABEL_WHATSAPP, shared);
     }
   });
+
+  function trackWhatsapp(linkLocation) {
+    sendClick('click_whatsapp', TRACKING_CONFIG.ADS_LABEL_WHATSAPP, {
+      link_url: 'https://wa.me/351924845099',
+      page_location: window.location.href,
+      page_language: english ? 'en' : 'pt-PT',
+      page_path: window.location.pathname,
+      link_location: linkLocation || 'formulario',
+      transport_type: 'beacon',
+    });
+  }
+
+  window.jgTrackWhatsapp = trackWhatsapp;
+
+  function fillReviewFigures() {
+    const rating = GOOGLE_REVIEWS.rating.toFixed(1);
+    const shown = english ? rating : rating.replace('.', ',');
+    const text = english
+      ? `${shown} · ${GOOGLE_REVIEWS.count} Google reviews`
+      : `${shown} · ${GOOGLE_REVIEWS.count} avaliações`;
+    const label = english
+      ? `${shown} on Google, ${GOOGLE_REVIEWS.count} reviews`
+      : `${shown} no Google, ${GOOGLE_REVIEWS.count} avaliações`;
+    document.querySelectorAll('[data-ad-trust]').forEach((block) => {
+      const figures = block.querySelector('[data-review-figures]');
+      if (figures) figures.textContent = text;
+      const score = block.querySelector('.ad-trust-score');
+      if (score) score.setAttribute('aria-label', label);
+    });
+  }
+
+  fillReviewFigures();
 
   function sendClick(eventName, label, params) {
     const adsId = (TRACKING_CONFIG.ADS_ID || '').trim();
