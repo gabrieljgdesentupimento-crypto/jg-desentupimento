@@ -1848,6 +1848,18 @@ p a.card-link svg { width: 16px; height: 16px; }
   margin-bottom: 14px;
 }
 
+.site-footer .social-pair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.site-footer .social-caption {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 .site-footer .social-links a { color: rgba(255, 255, 255, 0.82); }
 .site-footer .social-links a:hover,
 .site-footer .social-links a:focus-visible { color: #fff; }
