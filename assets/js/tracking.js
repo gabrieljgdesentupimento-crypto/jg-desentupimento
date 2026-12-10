@@ -112,13 +112,13 @@ const CONSENT_KEY = 'jg-consent-v1';
     banner.setAttribute('aria-label', english ? 'Cookies' : 'Cookies');
     banner.innerHTML = english
       ? `<p class="consent-long">We use optional analytics and advertising cookies only if you accept. The form is used only to reply to your request. <a href="${privacyHref}">Privacy and cookies</a></p>
-         <p class="consent-short">Analytics and ad cookies only if you accept. <a href="${privacyHref}">Privacy</a></p>
+         <p class="consent-short">Cookies only with your consent. <a href="${privacyHref}">Privacy</a></p>
          <div class="consent-actions">
            <button type="button" class="btn btn-green" data-consent="granted">Accept</button>
            <button type="button" class="btn btn-outline" data-consent="denied">Decline</button>
          </div>`
       : `<p class="consent-long">Usamos cookies de análise e de publicidade apenas se aceitar. Os dados do formulário servem só para responder ao seu pedido. <a href="${privacyHref}">Política de Privacidade</a></p>
-         <p class="consent-short">Cookies de análise e publicidade só se aceitar. <a href="${privacyHref}">Política</a></p>
+         <p class="consent-short">Cookies só com o seu consentimento. <a href="${privacyHref}">Política</a></p>
          <div class="consent-actions">
            <button type="button" class="btn btn-green" data-consent="granted">Aceitar</button>
            <button type="button" class="btn btn-outline" data-consent="denied">Recusar</button>
