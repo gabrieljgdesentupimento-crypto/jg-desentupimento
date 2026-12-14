@@ -20,7 +20,7 @@ const REVIEW_URL = 'https://g.page/r/Cej2g5ejpmgiEBM/review';
    O texto das páginas de anúncio lê estes dois valores. */
 const GOOGLE_REVIEWS = {
   rating: 5,
-  count: 11,
+  count: 12,
 };
 
 /* Chave pública do Web3Forms (é pública por desenho).
